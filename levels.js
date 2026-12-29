@@ -78,5 +78,38 @@ const LEVELS = [
     moving: [],
     wells: [],
     teleporters: []
+  },
+  {
+    id: 3,
+    name: "Thermal Laboratory",
+    theme: { accent: "#f43f5e", grid: "rgba(244,63,94,0.06)" },
+    par: 3,
+    spawn: { x: 110, y: 390, r: 14 },
+    goal: { x: 850, y: 200, r: 28 },
+    maxPower: 950,
+    temperatureZones: [
+      { id: "cold", x: 160, y: 280, w: 220, h: 200, tempC: 18, color: "rgba(56,189,248,0.16)" },
+      { id: "warm", x: 400, y: 220, w: 220, h: 240, tempC: 55, color: "rgba(245,158,11,0.16)" },
+      { id: "hot",  x: 640, y: 140, w: 240, h: 260, tempC: 88, color: "rgba(244,63,94,0.18)" }
+    ],
+    thermalPlatforms: [
+      { id: "tp1", x: 260, y: 360, baseW: 110, h: 18, minScale: 0.7, maxScale: 1.35, cycleSec: 6, mode: "expand" },
+      { id: "tp2", x: 510, y: 290, baseW: 120, h: 18, minScale: 0.65, maxScale: 1.3, cycleSec: 5, mode: "contract" },
+      { id: "tp3", x: 740, y: 230, baseW: 100, h: 18, minScale: 0.75, maxScale: 1.4, cycleSec: 7, mode: "expand" }
+    ],
+    platforms: [
+      { x: 40, y: 430, w: 160, h: 24, angle: 0, type: "solid" },
+      { x: 790, y: 240, w: 140, h: 22, angle: 0, type: "solid" }
+    ],
+    bumpers: [],
+    stars: [
+      { x: 280, y: 290, r: 12 },
+      { x: 510, y: 220, r: 12 },
+      { x: 740, y: 160, r: 12 }
+    ],
+    breakables: [],
+    moving: [],
+    wells: [],
+    teleporters: []
   }
 ];

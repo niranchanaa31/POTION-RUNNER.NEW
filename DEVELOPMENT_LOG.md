@@ -79,3 +79,14 @@
 3. Introduce a 90-second level countdown timer (`timeLimitSec: 90`).
 4. Define Level 2 completion conditions (all towers aligned + safe thermal range held for 3s).
 5. Verify complete Level 2 configuration and progression readiness.
+
+---
+
+## Level 3: Thermal Laboratory
+
+### Phase 1 (Phase 11): Thermal Lab, Zones & Expanding Platforms
+1. Create the Level 3 **Thermal Laboratory** theme and arena layout.
+2. Add three temperature zones (`cold: 18°C`, `warm: 55°C`, `hot: 88°C`).
+3. Design expanding thermal platforms (`tp1`, `tp3`) with scale bounds.
+4. Add contracting platform animation parameters (`tp2`, `cycleSec: 5`).
+5. Verify thermal environment configuration in `levels.js`.
