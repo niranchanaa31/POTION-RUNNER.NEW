@@ -48,6 +48,15 @@ const LEVELS = [
     pathways: [
       { from: [480, 185], to: [480, 365], type: "crosslink", label: "LINK" }
     ],
+    thermalCycle: {
+      enabled: true,
+      periodSec: 12,
+      minTempC: 20,
+      maxTempC: 92,
+      expansionThresholdC: 68,
+      contractionThresholdC: 35,
+      safeRange: [38, 65]
+    },
     platforms: [
       { x: 40, y: 430, w: 220, h: 24, angle: 0, type: "solid" },
       { x: 700, y: 430, w: 220, h: 24, angle: 0, type: "solid" }

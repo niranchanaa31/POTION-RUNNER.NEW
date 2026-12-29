@@ -65,3 +65,10 @@
 3. Display individual rotor angles alongside target windows.
 4. Add per-tower calibration status and lock-in indicators.
 5. Verify valid dual-rotor angle combinations for Level 2.
+
+### Phase 4 (Phase 9): Temperature Cycles & Thermal Mechanics
+1. Create periodic temperature cycles (`12s` cycle period, `20°C–92°C`).
+2. Add expansion (`>= 68°C`) and contraction (`<= 35°C`) thermal phases.
+3. Animate smooth sinusoidal temperature transitions across the cycle.
+4. Connect safe thermal range (`38°C–65°C`) to Level 2 puzzle calibration conditions.
+5. Verify thermal expansion and contraction mechanics.
