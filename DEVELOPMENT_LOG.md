@@ -111,3 +111,10 @@
 3. Design alternative pathways (`upperArc` and `lowerBridge`) bypassing the center ring.
 4. Add ring access conditions tied to gauge locks and thermal safety (`tempC < 70`).
 5. Verify containment ring navigation graph in `levels.js`.
+
+### Phase 5 (Phase 15): Thermal Integration & Level 3 Victory
+1. Combine all thermal zones, expanding platforms, and containment rings.
+2. Add multiple simultaneous calibration objectives across all 3 towers.
+3. Introduce faster temperature cycles (`9s` period, `15°C–96°C`).
+4. Configure the Level 3 victory screen title and `4.0s` hold condition.
+5. Verify complete Level 3 configuration and progression readiness.

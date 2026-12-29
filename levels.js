@@ -122,6 +122,20 @@ const LEVELS = [
       { id: "upperArc", from: "ringA", to: "ringC", via: [480, 120], accessCondition: "tempC < 70" },
       { id: "lowerBridge", from: "ringA", to: "ringC", via: [480, 355], accessCondition: "G2-WARM === locked" }
     ],
+    thermalCycle: {
+      enabled: true,
+      periodSec: 9,
+      minTempC: 15,
+      maxTempC: 96,
+      safeRange: [30, 72]
+    },
+    timeLimitSec: 120,
+    completionConditions: {
+      requireAllTowers: true,
+      requireAllRingsUnlocked: true,
+      requireSimultaneousHoldSec: 4.0,
+      victoryTitle: "LEVEL 3 COMPLETE — THERMAL LAB MASTERED"
+    },
     platforms: [
       { x: 40, y: 430, w: 160, h: 24, angle: 0, type: "solid" },
       { x: 790, y: 240, w: 140, h: 22, angle: 0, type: "solid" }
