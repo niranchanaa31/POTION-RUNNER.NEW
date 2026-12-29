@@ -4,14 +4,24 @@
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
   const overlayStart = document.getElementById("overlay-start");
+  const overlayWin = document.getElementById("overlay-win");
+  const winHeading = document.getElementById("win-heading");
+  const winStars = document.getElementById("win-stars");
+  const winStats = document.getElementById("win-stats");
   const btnPlay = document.getElementById("btn-play");
+  const btnReset = document.getElementById("btn-reset");
+  const btnReplay = document.getElementById("btn-replay");
   const statusMsg = document.getElementById("status-msg");
+  const starDisplay = document.getElementById("star-display");
 
   const W = canvas.width;
   const H = canvas.height;
 
   let started = false;
   let lastTime = 0;
+  let levelElapsed = 0;
+  let finalScore = 0;
+  let winShown = false;
 
   // Anemometer Tower & Rotor state
   const anemometer = {
@@ -419,18 +429,92 @@
 
     // Calibration progress when wind & alignment objectives are met
     if (started && !calibration.complete) {
+      levelElapsed += dt;
       const windOk = Math.abs(windGauge.current - windGauge.target) <= windGauge.tolerance;
       const tiltDeg = (anemometer.tiltAngle * 180) / Math.PI;
       const alignOk = Math.abs(tiltDeg - calibration.targetTiltDeg) <= calibration.tiltToleranceDeg;
-      if (windOk && alignOk) {
+      const tempOk = calibration.tempC < 75;
+      if (windOk && alignOk && tempOk) {
         calibration.progress = Math.min(100, calibration.progress + 34 * dt);
         if (calibration.progress >= 100) {
           calibration.complete = true;
+          triggerLevelComplete();
         }
       } else {
         calibration.progress = Math.max(0, calibration.progress - 12 * dt);
       }
     }
+  }
+
+  function triggerLevelComplete() {
+    if (winShown) return;
+    winShown = true;
+
+    const timeBonus = Math.max(0, Math.round(500 - levelElapsed * 15));
+    const tempBonus = Math.max(0, Math.round((80 - calibration.tempC) * 10));
+    finalScore = 500 + timeBonus + tempBonus;
+
+    const starsEarned = finalScore >= 900 ? 3 : finalScore >= 700 ? 2 : 1;
+
+    if (starDisplay) {
+      Array.from(starDisplay.children).forEach((el, idx) => {
+        el.classList.toggle("earned", idx < starsEarned);
+      });
+    }
+
+    if (winHeading) winHeading.textContent = "LEVEL 1 COMPLETE";
+    if (winStars) {
+      winStars.innerHTML = [0, 1, 2]
+        .map((i) => `<span class="star ${i < starsEarned ? "earned" : ""}">★</span>`)
+        .join("");
+    }
+    if (winStats) {
+      winStats.textContent = `Score: ${finalScore}  ·  Time: ${levelElapsed.toFixed(1)}s  ·  Temp: ${calibration.tempC.toFixed(1)} °C`;
+    }
+    if (overlayWin) overlayWin.classList.add("visible");
+    if (statusMsg) statusMsg.textContent = `Level 1 Complete — Final Score: ${finalScore}`;
+  }
+
+  function resetLevel1() {
+    anemometer.angularVel = 1.8;
+    anemometer.targetVel = 1.8;
+    anemometer.tiltAngle = 0;
+    windGauge.current = 0;
+    calibration.tempC = 24.0;
+    calibration.progress = 0;
+    calibration.complete = false;
+    levelElapsed = 0;
+    finalScore = 0;
+    winShown = false;
+
+    if (starDisplay) {
+      Array.from(starDisplay.children).forEach((el) => el.classList.remove("earned"));
+    }
+    if (overlayWin) overlayWin.classList.remove("visible");
+    if (statusMsg) statusMsg.textContent = "Level 1 Reset — Ready";
+  }
+
+  function drawFinishPoint() {
+    const x = 465;
+    const y = 445;
+    const active = calibration.complete;
+    ctx.save();
+    ctx.fillStyle = active ? "rgba(16, 185, 129, 0.25)" : "rgba(56, 189, 248, 0.12)";
+    ctx.strokeStyle = active ? "#10b981" : "#38bdf8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x - 85, y - 22, 170, 44, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = active ? "#10b981" : "#e8eef7";
+    ctx.font = "bold 12px system-ui, sans-serif";
+    ctx.fillText(active ? "FINISH: EQUALIZED!" : "FINISH POINT", x, y - 2);
+    ctx.fillStyle = "#8ea0bd";
+    ctx.font = "600 10px system-ui, sans-serif";
+    ctx.fillText(active ? `SCORE: ${finalScore}` : "EQUALIZE GAUGES TO COMPLETE", x, y + 14);
+    ctx.restore();
   }
 
   function loop(timestamp) {
@@ -444,9 +528,16 @@
     drawContainmentRing();
     drawWindGauge();
     drawTemperatureIndicator();
+    drawFinishPoint();
 
     requestAnimationFrame(loop);
   }
+
+  if (btnReset) btnReset.addEventListener("click", resetLevel1);
+  if (btnReplay) btnReplay.addEventListener("click", resetLevel1);
+  window.addEventListener("keydown", (e) => {
+    if (e.key.toLowerCase() === "r") resetLevel1();
+  });
 
   if (btnPlay) {
     btnPlay.addEventListener("click", () => {

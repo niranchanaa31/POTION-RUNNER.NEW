@@ -33,3 +33,10 @@
 3. Add rotor alignment objectives (`0° ± 10°`).
 4. Display live calibration progress arc (0–100%) when wind and alignment match.
 5. Verify puzzle interactions with thermal warnings and lock-in states.
+
+### Phase 5: Finish Point, Equalization & Completion Screen
+1. Create the Level 1 finish point beacon on the canvas.
+2. Add gauge equalization detection (windspeed, alignment, and thermal stability).
+3. Wire up the level completion overlay screen (`#overlay-win`).
+4. Calculate and display the final score, stars, time, and temperature.
+5. Add reset (`R`) and replay handlers to test the complete Level 1 loop.
