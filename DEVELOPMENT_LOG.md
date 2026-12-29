@@ -40,3 +40,14 @@
 3. Wire up the level completion overlay screen (`#overlay-win`).
 4. Calculate and display the final score, stars, time, and temperature.
 5. Add reset (`R`) and replay handlers to test the complete Level 1 loop.
+
+---
+
+## Level 2: Dual Towers
+
+### Phase 1 (Phase 6): Second Anemometer Tower & Independent Controls
+1. Create a second anemometer tower on the right side of the arena.
+2. Add independent rotor controls (Tower 1: `W/S/A/D`, Tower 2: `Arrow Keys`).
+3. Create separate windspeed gauges for Tower 1 and Tower 2.
+4. Position both towers symmetrically in the 960×540 arena.
+5. Add dual-tower status telemetry to verify independent interactions.
