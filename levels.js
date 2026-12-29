@@ -57,6 +57,13 @@ const LEVELS = [
       contractionThresholdC: 35,
       safeRange: [38, 65]
     },
+    timeLimitSec: 90,
+    completionConditions: {
+      requireAllTowers: true,
+      requireSafeThermalRange: true,
+      requireBothAnglesAligned: true,
+      holdDurationSec: 3.0
+    },
     platforms: [
       { x: 40, y: 430, w: 220, h: 24, angle: 0, type: "solid" },
       { x: 700, y: 430, w: 220, h: 24, angle: 0, type: "solid" }

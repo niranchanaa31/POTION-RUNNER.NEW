@@ -72,3 +72,10 @@
 3. Animate smooth sinusoidal temperature transitions across the cycle.
 4. Connect safe thermal range (`38°C–65°C`) to Level 2 puzzle calibration conditions.
 5. Verify thermal expansion and contraction mechanics.
+
+### Phase 5 (Phase 10): Dual Tower Challenge, Timer & Completion
+1. Combine both tower challenges into one unified Level 2 objective.
+2. Add multiple gauge equalization objectives across Tower 1 and Tower 2.
+3. Introduce a 90-second level countdown timer (`timeLimitSec: 90`).
+4. Define Level 2 completion conditions (all towers aligned + safe thermal range held for 3s).
+5. Verify complete Level 2 configuration and progression readiness.
