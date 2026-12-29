@@ -38,8 +38,8 @@ const LEVELS = [
     goal: { x: 810, y: 390, r: 28 },
     maxPower: 900,
     towers: [
-      { id: 1, x: 150, baseY: 430, towerHeight: 155, targetWind: 11.0, tolerance: 1.5, controls: "WASD" },
-      { id: 2, x: 810, baseY: 430, towerHeight: 155, targetWind: 14.0, tolerance: 1.5, controls: "ARROWS" }
+      { id: 1, x: 150, baseY: 430, towerHeight: 155, targetWind: 11.0, tolerance: 1.5, targetAngleDeg: -15, angleToleranceDeg: 8, controls: "WASD" },
+      { id: 2, x: 810, baseY: 430, towerHeight: 155, targetWind: 14.0, tolerance: 1.5, targetAngleDeg: 20, angleToleranceDeg: 8, controls: "ARROWS" }
     ],
     lanes: [
       { id: "north", label: "NORTH LANE", y: 185, color: "#38bdf8", points: [[210, 275], [340, 185], [620, 185], [750, 275]] },

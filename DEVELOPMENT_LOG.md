@@ -58,3 +58,10 @@
 3. Implement lane navigation coordinates and pathway traversal markers.
 4. Add directional route indicators with color-coded lane labels.
 5. Verify pathway movement data structure for Level 2 navigation.
+
+### Phase 3 (Phase 8): Independent Rotor Angle Targets & Calibration
+1. Add different rotor angle targets (`-15° ± 8°` for Tower 1, `+20° ± 8°` for Tower 2).
+2. Implement independent calibration tolerances per tower.
+3. Display individual rotor angles alongside target windows.
+4. Add per-tower calibration status and lock-in indicators.
+5. Verify valid dual-rotor angle combinations for Level 2.
