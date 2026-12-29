@@ -97,6 +97,11 @@ const LEVELS = [
       { id: "tp2", x: 510, y: 290, baseW: 120, h: 18, minScale: 0.65, maxScale: 1.3, cycleSec: 5, mode: "contract" },
       { id: "tp3", x: 740, y: 230, baseW: 100, h: 18, minScale: 0.75, maxScale: 1.4, cycleSec: 7, mode: "expand" }
     ],
+    thermalPuzzles: [
+      { zone: "cold", targetWind: 9.5, targetAngleDeg: -10, tolerance: 1.5, status: "CRYOGENIC LOCK" },
+      { zone: "warm", targetWind: 13.0, targetAngleDeg: 0, tolerance: 1.2, status: "THERMAL EQUILIBRIUM" },
+      { zone: "hot",  targetWind: 16.5, targetAngleDeg: 18, tolerance: 1.0, status: "OVERHEAT OVERRIDE" }
+    ],
     platforms: [
       { x: 40, y: 430, w: 160, h: 24, angle: 0, type: "solid" },
       { x: 790, y: 240, w: 140, h: 22, angle: 0, type: "solid" }

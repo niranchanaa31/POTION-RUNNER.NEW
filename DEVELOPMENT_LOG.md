@@ -90,3 +90,10 @@
 3. Design expanding thermal platforms (`tp1`, `tp3`) with scale bounds.
 4. Add contracting platform animation parameters (`tp2`, `cycleSec: 5`).
 5. Verify thermal environment configuration in `levels.js`.
+
+### Phase 2 (Phase 12): Temperature-Based Puzzles & Dynamic Targets
+1. Add temperature-based puzzle definitions (`thermalPuzzles`) for each zone.
+2. Dynamically shift target windspeed (`9.5`, `13.0`, `16.5 m/s`) based on temperature.
+3. Adjust rotor angle calibration conditions (`-10°`, `0°`, `+18°`) per thermal state.
+4. Define thermal status indicator labels (`CRYOGENIC LOCK`, `THERMAL EQUILIBRIUM`, `OVERHEAT OVERRIDE`).
+5. Verify temperature-to-target interaction rules.
