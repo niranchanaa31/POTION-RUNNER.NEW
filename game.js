@@ -154,8 +154,119 @@
     if (started && statusMsg) {
       const rpm = Math.round((Math.abs(anemometer.angularVel) * 60) / (Math.PI * 2));
       const deg = Math.round((anemometer.tiltAngle * 180) / Math.PI);
-      statusMsg.textContent = `Rotor: ${rpm} RPM | Angle: ${deg}° (A/D or ←/→ to tilt, W/S or ↑/↓ speed)`;
+      const reading = getWindReading();
+      statusMsg.textContent = `Wind: ${reading.toFixed(1)} m/s | Target: ${windGauge.target.toFixed(1)} m/s | Angle: ${deg}° | RPM: ${rpm}`;
     }
+  }
+
+  // Windspeed gauge state (Phase 3)
+  const windGauge = {
+    x: 780,
+    y: 170,
+    radius: 78,
+    min: 0,
+    max: 25,
+    current: 0,
+    target: 12.0,
+    tolerance: 1.5
+  };
+
+  function getWindReading() {
+    // Connect rotor angular velocity and tilt angle alignment to windspeed reading
+    const alignment = Math.cos(anemometer.tiltAngle); // 1.0 when straight, lower when tilted
+    const speedFactor = anemometer.angularVel * 2.1;
+    const raw = Math.max(0, Math.min(windGauge.max, speedFactor * alignment));
+    return raw;
+  }
+
+  function drawWindGauge() {
+    const { x, y, radius, min, max, current, target, tolerance } = windGauge;
+    const startAngle = Math.PI * 0.75;
+    const endAngle = Math.PI * 2.25;
+    const sweep = endAngle - startAngle;
+
+    const valToAngle = (v) => startAngle + ((v - min) / (max - min)) * sweep;
+
+    ctx.save();
+    // Panel backdrop
+    ctx.fillStyle = "rgba(18, 26, 43, 0.9)";
+    ctx.strokeStyle = "#24324d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x - 115, y - 105, 230, 215, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    // Gauge arc background
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.arc(x, y, radius, startAngle, endAngle);
+    ctx.stroke();
+
+    // Target zone arc
+    const tLow = Math.max(min, target - tolerance);
+    const tHigh = Math.min(max, target + tolerance);
+    ctx.strokeStyle = "rgba(16, 185, 129, 0.55)";
+    ctx.beginPath();
+    ctx.arc(x, y, radius, valToAngle(tLow), valToAngle(tHigh));
+    ctx.stroke();
+
+    // Active windspeed arc
+    const inTarget = Math.abs(current - target) <= tolerance;
+    ctx.strokeStyle = inTarget ? "#10b981" : "#38bdf8";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, startAngle, valToAngle(current));
+    ctx.stroke();
+
+    // Tick marks
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#64748b";
+    for (let v = 0; v <= max; v += 5) {
+      const a = valToAngle(v);
+      const r1 = radius - 18;
+      const r2 = radius - 9;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+      ctx.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+      ctx.stroke();
+    }
+
+    // Needle
+    const na = valToAngle(current);
+    ctx.strokeStyle = inTarget ? "#10b981" : "#f59e0b";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(na) * (radius - 16), y + Math.sin(na) * (radius - 16));
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Numeric readings
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#e8eef7";
+    ctx.font = "bold 24px system-ui, sans-serif";
+    ctx.fillText(`${current.toFixed(1)}`, x, y + 48);
+    ctx.font = "600 11px system-ui, sans-serif";
+    ctx.fillStyle = "#8ea0bd";
+    ctx.fillText("m/s WIND SPEED", x, y + 65);
+
+    // Target badge
+    ctx.fillStyle = inTarget ? "#10b981" : "#f59e0b";
+    ctx.font = "bold 12px system-ui, sans-serif";
+    ctx.fillText(
+      inTarget ? `TARGET MATCHED (${target.toFixed(1)} m/s)` : `TARGET: ${target.toFixed(1)} ± ${tolerance.toFixed(1)} m/s`,
+      x,
+      y + 92
+    );
+
+    ctx.restore();
   }
 
   function update(dt) {
@@ -172,6 +283,10 @@
     // Smooth angular velocity interpolation
     anemometer.angularVel += (anemometer.targetVel - anemometer.angularVel) * Math.min(1, dt * 6);
     anemometer.angle += anemometer.angularVel * dt;
+
+    // Smoothly update windspeed gauge from rotor angle & speed
+    const targetReading = getWindReading();
+    windGauge.current += (targetReading - windGauge.current) * Math.min(1, dt * 8);
   }
 
   function loop(timestamp) {
@@ -182,6 +297,7 @@
     update(dt);
     drawBackground();
     drawAnemometerTower();
+    drawWindGauge();
 
     requestAnimationFrame(loop);
   }

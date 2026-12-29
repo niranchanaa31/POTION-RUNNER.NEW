@@ -19,3 +19,10 @@
 3. Implement rotor angle controls (`A`/`D` or `←`/`→`) and speed controls (`W`/`S` or `↑`/`↓`).
 4. Add smooth rotation animation with interpolated angular velocity.
 5. Add live RPM and angle readout to test rotor movement.
+
+### Phase 3: Windspeed Gauges & Calculations
+1. Create windspeed dial gauge panel with arc, ticks, and needle.
+2. Display current wind readings in m/s and RPM.
+3. Add target wind speed zone (`12.0 ± 1.5 m/s`) on the gauge.
+4. Connect rotor tilt angle and angular velocity directly to gauge readings.
+5. Verify live gauge calculations with a target match status indicator.
