@@ -108,6 +108,20 @@ const LEVELS = [
       { id: 3, x: 800, baseY: 430, towerHeight: 150, targetWind: 16.5, tolerance: 1.0, targetAngleDeg: 18,  gaugeLabel: "G3-HOT" }
     ],
     simultaneousCalibration: true,
+    containmentRings: [
+      { id: "ringA", x: 260, y: 260, r: 70, requires: ["G1-COLD"], linkedTo: ["ringB"] },
+      { id: "ringB", x: 480, y: 220, r: 80, requires: ["G1-COLD", "G2-WARM"], linkedTo: ["ringA", "ringC"] },
+      { id: "ringC", x: 700, y: 260, r: 70, requires: ["G2-WARM", "G3-HOT"], linkedTo: ["ringB"] }
+    ],
+    alignmentPoints: [
+      { id: "ap1", ringId: "ringA", angleDeg: -10, toleranceDeg: 8 },
+      { id: "ap2", ringId: "ringB", angleDeg: 0,   toleranceDeg: 6 },
+      { id: "ap3", ringId: "ringC", angleDeg: 18,  toleranceDeg: 6 }
+    ],
+    alternativePathways: [
+      { id: "upperArc", from: "ringA", to: "ringC", via: [480, 120], accessCondition: "tempC < 70" },
+      { id: "lowerBridge", from: "ringA", to: "ringC", via: [480, 355], accessCondition: "G2-WARM === locked" }
+    ],
     platforms: [
       { x: 40, y: 430, w: 160, h: 24, angle: 0, type: "solid" },
       { x: 790, y: 240, w: 140, h: 22, angle: 0, type: "solid" }
