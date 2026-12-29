@@ -26,3 +26,10 @@
 3. Add target wind speed zone (`12.0 ± 1.5 m/s`) on the gauge.
 4. Connect rotor tilt angle and angular velocity directly to gauge readings.
 5. Verify live gauge calculations with a target match status indicator.
+
+### Phase 4: Temperature, Containment Ring & Calibration
+1. Add live temperature indicator bar reacting to rotor speed (°C).
+2. Create pulsing energy containment ring in the center arena.
+3. Add rotor alignment objectives (`0° ± 10°`).
+4. Display live calibration progress arc (0–100%) when wind and alignment match.
+5. Verify puzzle interactions with thermal warnings and lock-in states.

@@ -269,6 +269,130 @@
     ctx.restore();
   }
 
+  // Phase 4: Temperature, Containment Ring & Calibration state
+  const calibration = {
+    tempC: 24.0,
+    maxTempC: 100.0,
+    targetTiltDeg: 0,
+    tiltToleranceDeg: 10,
+    progress: 0,      // 0..100
+    complete: false,
+    pulsePhase: 0
+  };
+
+  function drawContainmentRing() {
+    const cx = 465;
+    const cy = 270;
+    const r = 108;
+    const pulse = Math.sin(calibration.pulsePhase) * 4;
+    const windOk = Math.abs(windGauge.current - windGauge.target) <= windGauge.tolerance;
+    const tiltDeg = (anemometer.tiltAngle * 180) / Math.PI;
+    const alignOk = Math.abs(tiltDeg - calibration.targetTiltDeg) <= calibration.tiltToleranceDeg;
+    const bothOk = windOk && alignOk;
+
+    ctx.save();
+    // Outer ring glow
+    ctx.strokeStyle = calibration.complete
+      ? "rgba(16, 185, 129, 0.85)"
+      : bothOk
+        ? "rgba(56, 189, 248, 0.75)"
+        : "rgba(100, 116, 139, 0.45)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + pulse, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Calibration progress arc around containment ring
+    if (calibration.progress > 0) {
+      ctx.strokeStyle = calibration.complete ? "#10b981" : "#f59e0b";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(
+        cx,
+        cy,
+        r - 12,
+        -Math.PI / 2,
+        -Math.PI / 2 + (calibration.progress / 100) * Math.PI * 2
+      );
+      ctx.stroke();
+    }
+
+    // Center readout
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8ea0bd";
+    ctx.font = "700 11px system-ui, sans-serif";
+    ctx.fillText("CONTAINMENT RING", cx, cy - 28);
+
+    ctx.fillStyle = calibration.complete ? "#10b981" : "#e8eef7";
+    ctx.font = "bold 28px system-ui, sans-serif";
+    ctx.fillText(`${Math.round(calibration.progress)}%`, cx, cy + 8);
+
+    ctx.font = "600 11px system-ui, sans-serif";
+    ctx.fillStyle = alignOk ? "#10b981" : "#f59e0b";
+    ctx.fillText(
+      `ALIGN: ${tiltDeg.toFixed(0)}° (GOAL: ${calibration.targetTiltDeg}° ± ${calibration.tiltToleranceDeg}°)`,
+      cx,
+      cy + 32
+    );
+
+    ctx.fillStyle = windOk ? "#10b981" : "#f59e0b";
+    ctx.fillText(windOk ? "WIND: LOCKED" : "WIND: ADJUST", cx, cy + 50);
+
+    ctx.restore();
+  }
+
+  function drawTemperatureIndicator() {
+    const x = 675;
+    const y = 325;
+    const w = 210;
+    const h = 18;
+    const ratio = Math.max(0, Math.min(1, calibration.tempC / calibration.maxTempC));
+    const hot = calibration.tempC >= 70;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(18, 26, 43, 0.9)";
+    ctx.strokeStyle = "#24324d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x - 10, y - 34, w + 20, 74, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#8ea0bd";
+    ctx.font = "700 11px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("ROTOR TEMPERATURE", x, y - 12);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = hot ? "#f43f5e" : "#38bdf8";
+    ctx.font = "bold 12px system-ui, sans-serif";
+    ctx.fillText(`${calibration.tempC.toFixed(1)} °C`, x + w, y - 12);
+
+    // Bar background
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 9);
+    ctx.fill();
+
+    // Active thermal bar
+    const grad = ctx.createLinearGradient(x, y, x + w, y);
+    grad.addColorStop(0, "#38bdf8");
+    grad.addColorStop(0.6, "#f59e0b");
+    grad.addColorStop(1, "#f43f5e");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w * ratio, h, 9);
+    ctx.fill();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = hot ? "#f43f5e" : "#8ea0bd";
+    ctx.font = "600 10px system-ui, sans-serif";
+    ctx.fillText(hot ? "THERMAL WARNING: HIGH RPM" : "NOMINAL OPERATING TEMP", x + w / 2, y + 32);
+
+    ctx.restore();
+  }
+
   function update(dt) {
     // Rotor angle controls
     if (keys.left) anemometer.tiltAngle -= 1.4 * dt;
@@ -287,6 +411,26 @@
     // Smoothly update windspeed gauge from rotor angle & speed
     const targetReading = getWindReading();
     windGauge.current += (targetReading - windGauge.current) * Math.min(1, dt * 8);
+
+    // Phase 4: Temperature reacts to rotor speed
+    const targetTemp = 22 + anemometer.angularVel * 6.2;
+    calibration.tempC += (targetTemp - calibration.tempC) * Math.min(1, dt * 2.5);
+    calibration.pulsePhase += dt * (started ? 3.2 : 1.5);
+
+    // Calibration progress when wind & alignment objectives are met
+    if (started && !calibration.complete) {
+      const windOk = Math.abs(windGauge.current - windGauge.target) <= windGauge.tolerance;
+      const tiltDeg = (anemometer.tiltAngle * 180) / Math.PI;
+      const alignOk = Math.abs(tiltDeg - calibration.targetTiltDeg) <= calibration.tiltToleranceDeg;
+      if (windOk && alignOk) {
+        calibration.progress = Math.min(100, calibration.progress + 34 * dt);
+        if (calibration.progress >= 100) {
+          calibration.complete = true;
+        }
+      } else {
+        calibration.progress = Math.max(0, calibration.progress - 12 * dt);
+      }
+    }
   }
 
   function loop(timestamp) {
@@ -297,7 +441,9 @@
     update(dt);
     drawBackground();
     drawAnemometerTower();
+    drawContainmentRing();
     drawWindGauge();
+    drawTemperatureIndicator();
 
     requestAnimationFrame(loop);
   }
