@@ -6,9 +6,9 @@
 
 ## Level 1: First Impulse
 
-### Phase 1: Layout & Geometry
-1. Create semantic `index.html` shell with canvas and HUD overlays.
-2. Style dark-slate industrial lab theme in `styles.css`.
-3. Define Level 1 geometry, ramp, spawn, and portal in `levels.js`.
-4. Add base hazard floor boundary below Level 1 platforms.
-5. Initialize development log and commit Level 1 Phase 1.
+### Phase 1: Project Structure & Initial Screen
+1. Create the project folder structure.
+2. Setup HTML, CSS, and JavaScript files (`index.html`, `styles.css`, `game.js`, `levels.js`).
+3. Create the main game canvas (960×540).
+4. Add the game title (`KINETIC`) and lab-grid background.
+5. Establish the initial game screen overlay with play button.
