@@ -102,6 +102,12 @@ const LEVELS = [
       { zone: "warm", targetWind: 13.0, targetAngleDeg: 0, tolerance: 1.2, status: "THERMAL EQUILIBRIUM" },
       { zone: "hot",  targetWind: 16.5, targetAngleDeg: 18, tolerance: 1.0, status: "OVERHEAT OVERRIDE" }
     ],
+    towers: [
+      { id: 1, x: 160, baseY: 430, towerHeight: 150, targetWind: 9.5,  tolerance: 1.5, targetAngleDeg: -10, gaugeLabel: "G1-COLD" },
+      { id: 2, x: 480, baseY: 430, towerHeight: 170, targetWind: 13.0, tolerance: 1.2, targetAngleDeg: 0,   gaugeLabel: "G2-WARM" },
+      { id: 3, x: 800, baseY: 430, towerHeight: 150, targetWind: 16.5, tolerance: 1.0, targetAngleDeg: 18,  gaugeLabel: "G3-HOT" }
+    ],
+    simultaneousCalibration: true,
     platforms: [
       { x: 40, y: 430, w: 160, h: 24, angle: 0, type: "solid" },
       { x: 790, y: 240, w: 140, h: 22, angle: 0, type: "solid" }

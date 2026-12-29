@@ -97,3 +97,10 @@
 3. Adjust rotor angle calibration conditions (`-10°`, `0°`, `+18°`) per thermal state.
 4. Define thermal status indicator labels (`CRYOGENIC LOCK`, `THERMAL EQUILIBRIUM`, `OVERHEAT OVERRIDE`).
 5. Verify temperature-to-target interaction rules.
+
+### Phase 3 (Phase 13): Triple Towers & Simultaneous Equalization
+1. Add 3 anemometer towers positioned across the cold, warm, and hot zones.
+2. Create dedicated windspeed gauge definitions (`G1-COLD`, `G2-WARM`, `G3-HOT`).
+3. Enable `simultaneousCalibration: true` requiring all towers aligned together.
+4. Display all target windspeed and angle readings across the 3 gauges.
+5. Verify triple-gauge equalization data rules.
