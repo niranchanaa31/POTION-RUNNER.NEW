@@ -41,6 +41,13 @@ const LEVELS = [
       { id: 1, x: 150, baseY: 430, towerHeight: 155, targetWind: 11.0, tolerance: 1.5, controls: "WASD" },
       { id: 2, x: 810, baseY: 430, towerHeight: 155, targetWind: 14.0, tolerance: 1.5, controls: "ARROWS" }
     ],
+    lanes: [
+      { id: "north", label: "NORTH LANE", y: 185, color: "#38bdf8", points: [[210, 275], [340, 185], [620, 185], [750, 275]] },
+      { id: "south", label: "SOUTH LANE", y: 365, color: "#f59e0b", points: [[210, 275], [340, 365], [620, 365], [750, 275]] }
+    ],
+    pathways: [
+      { from: [480, 185], to: [480, 365], type: "crosslink", label: "LINK" }
+    ],
     platforms: [
       { x: 40, y: 430, w: 220, h: 24, angle: 0, type: "solid" },
       { x: 700, y: 430, w: 220, h: 24, angle: 0, type: "solid" }

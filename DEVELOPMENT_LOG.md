@@ -51,3 +51,10 @@
 3. Create separate windspeed gauges for Tower 1 and Tower 2.
 4. Position both towers symmetrically in the 960×540 arena.
 5. Add dual-tower status telemetry to verify independent interactions.
+
+### Phase 2 (Phase 7): Split Containment Lanes & Pathways
+1. Create split containment lanes (`north` and `south`) between the dual towers.
+2. Add an interconnected vertical crosslink pathway at the arena midpoint.
+3. Implement lane navigation coordinates and pathway traversal markers.
+4. Add directional route indicators with color-coded lane labels.
+5. Verify pathway movement data structure for Level 2 navigation.
