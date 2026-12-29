@@ -12,3 +12,10 @@
 3. Create the main game canvas (960×540).
 4. Add the game title (`KINETIC`) and lab-grid background.
 5. Establish the initial game screen overlay with play button.
+
+### Phase 2: Anemometer Tower & Rotor Cups
+1. Create the anemometer tower with tapered truss legs and base plate.
+2. Add 3 rotating rotor cups mounted on radial arms.
+3. Implement rotor angle controls (`A`/`D` or `←`/`→`) and speed controls (`W`/`S` or `↑`/`↓`).
+4. Add smooth rotation animation with interpolated angular velocity.
+5. Add live RPM and angle readout to test rotor movement.
